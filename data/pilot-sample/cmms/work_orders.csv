@@ -1,0 +1,18 @@
+site,opened,type,description,status
+A,2026-07-14,PM,"P-101 CIP supply pump quarterly PM. Greased, checked seal, no issues",CLOSED
+A,2026-08-20,CAL,"TT-101 caustic temp transmitter cal check, +0.3C, within tolerance",CLOSED
+A,2026-10-31,CM,"TT-101 reading flat during wash per operator, power cycled transmitter, OK after",CLOSED
+A,2026-11-12,PM,"Replace manway gasket silo 2, minor weep noted at last inspection",CLOSED
+B,2026-07-02,PM,"Laminar sensor window inspected & wiped at install +10d, clean",CLOSED
+B,2026-11-21,MOC,CIP caustic additive switched to new supplier blend per procurement (cost saving). No recipe change,CLOSED
+B,2026-12-01,CM,"Inspect/clean LMNR window on return line CIP02 - requires line open, no slot before 22-Dec shutdown",SCHEDULED 2026-12-22
+B,2026-12-09,PM,"BBT 3 spray ball rotation check, OK",CLOSED
+C,2026-09-28,MOC,"New SKU Mango nectar 1L trial approved, first run 05-Oct on filler line",CLOSED
+C,2026-10-05,QA HOLD,"Swab fail after nectar CIP, re-clean done, hold released after retest",CLOSED
+C,2026-10-07,MOC,CIP recipe for nectar set to fixed timer until model retrained (QA request),OPEN
+C,2026-11-18,PM,"Pasteurizer plate pack inspection, light fouling, cleaned",CLOSED
+D,2026-08-25,PM,"P-401 CIP supply pump PM, vib 2.8 mm/s, ok",CLOSED
+D,2026-10-06,CM,Operators report CIP taking longer on syrup room circuit. Checked strainer - clean,CLOSED
+D,2026-11-03,IT,"NTP server fixed for line 1 network, gateway clocks resynced",CLOSED
+D,2026-11-24,CM,"P-401 bearing noise, vib 7.1 mm/s, impeller wear suspected. Parts on order, ETA Jan",WAITING PARTS
+D,2026-12-10,CM,"LOW_FLOW_WARN alarms on CIP01 most cleans, ack'd by ops",OPEN

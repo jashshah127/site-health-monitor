@@ -1,0 +1,5 @@
+site,name,industry,region,timezone,historian_tag_prefix,covered_circuit,circuits_total,products,sensor_device,sensor_installed,historian_csv_separator,historian_decimal,historian_timestamp_format,business_case_usd_week,renewal
+A,Site A,Dairy,"Wisconsin, US",America/Chicago,SITEA.CIP01,Circuit 1: milk silo and filler line,6,Whole milk; Skim milk,LMNR-0A31,2026-06-22,",",.,%m/%d/%Y %I:%M:%S %p,2080,2027-06-30
+B,Site B,Brewery,"Leuven, Belgium",Europe/Brussels,SITEB.CIP02,Circuit 2: bright beer tanks and filler,4,Lager; IPA,LMNR-0B17,2026-06-22,;,",",%d/%m/%Y %H:%M:%S,2010,2027-02-05
+C,Site C,Juice and nectar,"Querétaro, Mexico",America/Mexico_City,SITEC.CIP01,Circuit 1: juice filler line,5,Orange juice; Apple juice; Mango nectar,LMNR-0C08,2026-06-22,",",.,%Y-%m-%d %H:%M:%S,2060,2027-04-16
+D,Site D,Soft drinks,"Valencia, Spain",Europe/Madrid,SITED.CIP01,Circuit 1: syrup room and filler,3,Cola; Lemon soda,LMNR-0D22,2026-06-22,;,",",%d/%m/%Y %H:%M:%S,2080,2027-03-12

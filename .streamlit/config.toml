@@ -1,0 +1,58 @@
+[server]
+headless = true
+enableStaticServing = true      # serves static/fonts, so the typeface doesn't depend on a third party at runtime
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1C2A33"
+backgroundColor = "#F2F4F5"
+secondaryBackgroundColor = "#E9EDEF"
+textColor = "#1C2A33"
+linkColor = "#2F6690"
+borderColor = "#D3D9DD"
+baseRadius = "2px"
+buttonRadius = "2px"
+font = "'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif"
+headingFont = "'IBM Plex Sans Condensed', 'Arial Narrow', Arial, sans-serif"
+headingFontWeights = 600
+codeFont = "'IBM Plex Mono', Menlo, Consolas, monospace"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Regular.ttf"
+weight = 400
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-Medium.ttf"
+weight = 500
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/IBMPlexSans-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans Condensed"
+url = "app/static/fonts/IBMPlexSansCondensed-Medium.ttf"
+weight = 500
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans Condensed"
+url = "app/static/fonts/IBMPlexSansCondensed-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "IBM Plex Mono"
+url = "app/static/fonts/IBMPlexMono-Regular.ttf"
+weight = 400
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4F5"

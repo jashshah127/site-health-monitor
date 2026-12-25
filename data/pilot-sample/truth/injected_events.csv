@@ -1,0 +1,42 @@
+site,kind,start,end,detail
+B,process,2026-11-23,,Sensor window film builds from Nov 23 (+0.02 zero per day); noise rises with it
+C,process,2026-10-05,,New product Mango nectar launched Oct 5; the sensor reads it at 40% of true residue
+C,process,2026-10-07,,Mango nectar moved to the timer recipe on Oct 7 after a failed swab
+D,process,2026-08-31,2026-12-20,CIP supply pump wears; flow falls gradually to 88% of nominal
+A,data: historian gap,2026-12-12 18:13:30-06:00,2026-12-13 05:24:00-06:00,133 rows missing (comms dropout)
+A,data: historian gap,2026-11-05 17:45:40-06:00,2026-11-06 06:00:30-06:00,146 rows missing (comms dropout)
+A,data: historian gap,2026-07-24 05:26:55-05:00,2026-07-24 05:38:05-05:00,134 rows missing (comms dropout)
+A,data: historian gap,2026-12-09 17:55:35-06:00,2026-12-09 18:15:00-06:00,233 rows missing (comms dropout)
+A,data: historian gap,2026-12-14 05:54:10-06:00,2026-12-14 06:07:10-06:00,156 rows missing (comms dropout)
+B,data: historian gap,2026-08-19 05:26:00+02:00,2026-08-19 05:38:10+02:00,146 rows missing (comms dropout)
+B,data: historian gap,2026-10-20 05:22:55+02:00,2026-10-20 05:30:00+02:00,85 rows missing (comms dropout)
+B,data: historian gap,2026-12-14 17:51:45+01:00,2026-12-14 18:03:40+01:00,143 rows missing (comms dropout)
+B,data: historian gap,2026-08-26 05:49:20+02:00,2026-08-26 05:59:40+02:00,124 rows missing (comms dropout)
+B,data: historian gap,2026-07-11 17:50:40+02:00,2026-07-11 18:03:35+02:00,155 rows missing (comms dropout)
+C,data: historian gap,2026-08-27 17:52:20-06:00,2026-08-28 05:43:35-06:00,224 rows missing (comms dropout)
+C,data: historian gap,2026-08-19 17:49:40-06:00,2026-08-19 17:56:05-06:00,77 rows missing (comms dropout)
+C,data: historian gap,2026-10-15 17:35:30-06:00,2026-10-15 17:43:00-06:00,90 rows missing (comms dropout)
+C,data: historian gap,2026-08-28 05:44:55-06:00,2026-08-28 05:53:55-06:00,108 rows missing (comms dropout)
+C,data: historian gap,2026-10-30 05:31:30-06:00,2026-10-30 05:38:20-06:00,82 rows missing (comms dropout)
+D,data: historian gap,2026-12-04 17:57:00+01:00,2026-12-04 18:05:15+01:00,99 rows missing (comms dropout)
+D,data: historian gap,2026-11-11 17:52:15+01:00,2026-11-11 18:11:05+01:00,226 rows missing (comms dropout)
+D,data: historian gap,2026-10-28 05:40:25+01:00,2026-10-28 05:49:10+01:00,105 rows missing (comms dropout)
+D,data: historian gap,2026-10-23 18:01:10+02:00,2026-10-23 18:17:05+02:00,191 rows missing (comms dropout)
+D,data: historian gap,2026-11-09 17:20:15+01:00,2026-11-09 17:22:55+01:00,32 rows missing (comms dropout)
+A,data: frozen tag,2026-10-31,2026-10-31,SITEA.CIP01.TEMP_C stuck at one value through a caustic wash (transmitter froze)
+C,data: text in numeric column,2026-11-29,2026-11-29,12 TEMP_C rows read 'I/O Timeout' instead of a number
+A,data: duplicate readings,2026-07-08 22:54:10+00:00,2026-07-08 22:58:05+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+A,data: duplicate readings,2026-08-15 10:50:35+00:00,2026-08-15 10:54:30+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+A,data: duplicate readings,2026-08-25 11:05:50+00:00,2026-08-25 11:09:45+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+B,data: duplicate readings,2026-10-29 16:54:40+00:00,2026-10-29 16:58:35+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+B,data: duplicate readings,2026-07-08 16:19:15+00:00,2026-07-08 16:23:10+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+B,data: duplicate readings,2026-09-13 16:15:25+00:00,2026-09-13 16:19:20+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+B,data: late batch,2026-10-02 03:53:25+00:00,2026-10-02 15:52:30+00:00,600 October readings arrive out of order at the end of the file
+C,data: duplicate readings,2026-11-16 23:42:00+00:00,2026-11-16 23:45:55+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+C,data: duplicate readings,2026-12-02 23:36:25+00:00,2026-12-02 23:40:20+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+C,data: duplicate readings,2026-07-04 23:35:40+00:00,2026-07-04 23:39:35+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+D,data: clock offset,2026-08-10,2026-11-03,Laminar gateway clock 38 s fast until NTP sync on Nov 3
+D,data: duplicate readings,2026-09-11 16:06:58+00:00,2026-09-11 16:10:53+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+D,data: duplicate readings,2026-08-16 16:02:18+00:00,2026-08-16 16:06:13+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+D,data: duplicate readings,2026-10-16 03:55:18+00:00,2026-10-16 03:59:13+00:00,48 readings resent after a gateway reconnect (same gateway_seq)
+A,data: transcription error,2026-07-06 05:53:55,,Swab at Filler bowl entered as 650 RLU (extra zero); retest passed
