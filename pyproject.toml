@@ -33,3 +33,4 @@ warn_redundant_casts = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+pythonpath = ["."]  # so plain `pytest` (as CI runs it) can import shm and ui
