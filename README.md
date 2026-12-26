@@ -4,6 +4,8 @@ Keeps deployed clean-in-place (CIP) models safe and delivering after go-live. It
 
 Built by Jash Shah. **All plant data is simulated** from first-principles washout physics; no Laminar data, customers or internals are used.
 
+**Try it: [jashshah127.github.io/site-health-monitor](https://jashshah127.github.io/site-health-monitor/)**. That's a static copy that opens instantly in any browser. Every page is rendered by the app's own code, and the fault test and guided tour are precomputed. Run it locally (below) to change the costs and inject faults live.
+
 ![Plant view: zoom from the fleet into a site, its sensor and one cleaning cycle](docs/plant-view.png)
 
 ## What it does
@@ -35,6 +37,7 @@ python -m shm sweep       # 80 fault injections: is each caught as the right cau
 python -m shm pdf out.pdf # the exec summary
 python -m shm pack B pack.pdf   # a site's renewal pack
 python -m shm intake      # read the pilot sample's raw exports and report every data problem
+python tools/build_site.py docs   # rebuild the static GitHub Pages copy
 ```
 
 **Deploy:** push to GitHub, then in Render choose **New > Blueprint**. `render.yaml` defines one free web service. Set `ANTHROPIC_API_KEY` to let Claude rewrite notes; without it the templates show, and the checks still run. Fonts are served by the app itself (`static/fonts`, SIL Open Font License), so nothing loads from a third party at runtime.

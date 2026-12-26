@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer note | Site Health Monitor</title>
+<meta name="description" content="Keeps deployed clean-in-place models safe and delivering after go-live. Simulated data. Built by Jash Shah.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231C2A33'/%3E%3Cpath d='M8 21l5-6 4 4 7-9' stroke='%23fff' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css"><style>
+:root { --ink: #1C2A33; --steel: #6A7882; --rule: #D3D9DD; --canvas: #F2F4F5; --panel: #FFFFFF; --info: #2F6690; }
+[data-testid="stHeader"] { background: var(--panel); border-bottom: 1px solid var(--rule); }
+.block-container { max-width: 1220px; padding-top: 4.6rem; padding-bottom: 4rem; }
+/* Streamlit's wide layout pads the page by 5rem a side. At a laptop screen share (1440px at 125% zoom) that left a 692px
+   column, so tables scrolled sideways. Padding now scales with the window. */
+.block-container, [data-testid="stMainBlockContainer"] { padding-left: clamp(1.25rem, 3.2vw, 3rem) !important;
+    padding-right: clamp(1.25rem, 3.2vw, 3rem) !important; }
+h2.page, h3.sec, .incident h3, .card h4 { font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', Arial, sans-serif !important; color: var(--ink); letter-spacing: -0.005em; }
+h2.page { font-size: 1.9rem; font-weight: 600; margin: 0.2rem 0 0.15rem; padding: 0; }
+h3.sec { font-size: 1.3rem; font-weight: 600; margin: 1.6rem 0 0.4rem; padding: 0; }
+p.lede { color: #3D4B54; font-size: 1.02rem; max-width: 46rem; margin: 0 0 1rem; line-height: 1.5; }
+.num, td.num { font-variant-numeric: tabular-nums; }
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--panel); border: 1px solid var(--rule);
+          border-radius: 2px; margin: 0 0 1.5rem; }
+.strip .cell { padding: 0.65rem 1rem 0.7rem; border-left: 1px solid var(--rule); }
+.strip .cell:first-child { border-left: 0; }
+.strip .cell.abn { box-shadow: inset 3px 0 0 var(--tone); }
+.strip .label { color: var(--steel); font-size: 0.82rem; }
+.strip .value { font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 1.5rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.strip .sub { color: var(--steel); font-size: 0.82rem; }
+.tour { display: flex; gap: 0.8rem; align-items: baseline; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--rule);
+          border-left: 4px solid var(--ink); padding: 0.6rem 1rem; margin: 0 0 1.1rem; }
+.tour .count { color: var(--steel); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.tour .title { font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', Arial, sans-serif; font-weight: 600; font-size: 1.15rem; }
+.tour .line { color: #3D4B54; }
+.sandbox { border: 1.5px dashed #2F6690; background: #F3F7FA; color: #20425C; padding: 0.7rem 1rem; border-radius: 2px; margin: 0 0 1.1rem; }
+.callout { background: var(--panel); border: 1px solid var(--rule); box-shadow: inset 3px 0 0 var(--tone); padding: 0.75rem 1rem;
+            margin: 0.6rem 0 0.9rem; line-height: 1.5; max-width: 62rem; }
+.scroll { overflow-x: auto; margin: 0.4rem 0 1.4rem; }
+table.t { border-collapse: collapse; width: 100%; table-layout: fixed; background: var(--panel); border: 1px solid var(--rule);
+           font-size: 0.93rem; table-layout: fixed; }
+table.t th { text-align: left; font-weight: 600; color: var(--steel); background: #F7F8F9; border-bottom: 1px solid var(--rule);
+              padding: 0.55rem 0.7rem; vertical-align: bottom; }
+table.t td { vertical-align: top; border-bottom: 1px solid #E6EAEC; padding: 0.6rem 0.7rem; line-height: 1.45; overflow-wrap: anywhere; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td.num, table.t th.num { text-align: right; }
+table.t td.num { overflow-wrap: normal; }
+table.t .pill { white-space: normal; max-width: 100%; }
+table.t tr.total td { font-weight: 600; background: #F7F8F9; }
+.pill { display: inline-block; padding: 0.08rem 0.5rem; border-radius: 2px; font-weight: 600; font-size: 0.86rem; white-space: nowrap; }
+.muted { color: var(--steel); }
+.incident { background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--tone); padding: 1.05rem 1.3rem 1rem;
+             margin: 0.5rem 0 1.2rem; }
+.incident .cause { color: var(--tone-text); font-weight: 600; font-size: 0.92rem; }
+.incident h3 { font-size: 1.5rem; font-weight: 600; margin: 0.2rem 0 0.9rem; max-width: 50rem; line-height: 1.28; padding: 0; }
+.incident .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.6rem; }
+.incident .subhead { color: var(--steel); font-size: 0.86rem; margin-bottom: 0.35rem; }
+.incident ul { list-style: none; margin: 0; padding: 0; }
+.incident li { padding-left: 1.25rem; position: relative; margin: 0 0 0.45rem; line-height: 1.45; }
+.incident li.f::before { content: ""; position: absolute; left: 0.15rem; top: 0.48rem; width: 0.5rem; height: 0.5rem; background: var(--tone); }
+.incident li.r { color: #46545D; }
+.incident li.r::before { content: "✓"; position: absolute; left: 0.05rem; top: 0; color: var(--steel); }
+.incident .next { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); max-width: 62rem; line-height: 1.5; }
+.readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); background: var(--panel);
+             margin: 0 0 1.3rem; }
+.readouts .cell { padding: 0.6rem 0.9rem; border-left: 1px solid var(--rule); }
+.readouts .cell:first-child { border-left: 0; }
+.readouts .label { color: var(--steel); font-size: 0.82rem; }
+.readouts .value { font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.readouts .sub { color: var(--steel); font-size: 0.82rem; }
+.ask { background: var(--panel); border: 1px solid var(--rule); padding: 0.85rem 1.15rem 0.6rem; margin: 0.2rem 0 1.2rem; max-width: 62rem; }
+.ask .subhead { color: var(--steel); font-size: 0.86rem; margin-bottom: 0.3rem; }
+.ask ol { margin: 0 0 0.3rem; padding-left: 1.25rem; }
+.ask li { margin-bottom: 0.35rem; line-height: 1.45; }
+code.tag { font-size: 0.84rem; color: var(--ink); background: #F2F4F5; padding: 0.05rem 0.3rem; border-radius: 2px; overflow-wrap: normal; word-break: normal; }
+.stat { background: var(--panel); border: 1px solid var(--rule); padding: 0.7rem 0.95rem; margin: 2.6rem 0 0.8rem; }
+.stat .label { color: var(--steel); font-size: 0.82rem; }
+.stat .value { font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat .sub { color: var(--steel); font-size: 0.86rem; }
+.tile { background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--tone); padding: 0.85rem 1rem 0.9rem; }
+.tile .name { font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 1.3rem; font-weight: 600; line-height: 1.15; }
+.tile .industry { color: var(--steel); font-size: 0.88rem; margin-bottom: 0.55rem; }
+.tile .big { font-family: 'IBM Plex Sans Condensed', 'Arial Narrow', Arial, sans-serif; font-size: 2.4rem; font-weight: 600; line-height: 1; margin-top: 0.75rem; font-variant-numeric: tabular-nums; }
+.tile .of { color: var(--steel); font-size: 0.84rem; margin: 0.15rem 0 0.35rem; }
+.tile .row { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--steel); font-size: 0.86rem; margin-top: 0.35rem; }
+.tile .row b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .next { margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid #E6EAEC; font-size: 0.9rem; line-height: 1.35; min-height: 3.7em; }
+.brief { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--ink); padding: 1.05rem 1.35rem;
+          font-size: 1.2rem; line-height: 1.55; max-width: 62rem; margin: 0.2rem 0 0.8rem; }
+.note { background: var(--panel); border: 1px solid var(--rule); padding: 1.1rem 1.3rem; line-height: 1.6; max-width: 44rem; }
+.note p { margin: 0 0 0.85rem; }
+.note p:last-child { margin-bottom: 0; }
+.checks { margin: 0.5rem 0 0; color: #2B3A44; font-size: 0.93rem; line-height: 1.75; }
+.card { background: var(--panel); border: 1px solid var(--rule); padding: 0.9rem 1.1rem; min-height: 15.5rem; line-height: 1.5; }
+.card h4 { font-size: 1.12rem; margin: 0 0 0.4rem; padding: 0; }
+.card ul { margin: 0; padding-left: 1.1rem; }
+button:focus-visible, a:focus-visible, [role="tab"]:focus-visible { outline: 2px solid var(--info) !important; outline-offset: 2px; }
+@media (max-width: 760px) {
+  .strip, .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip .cell:nth-child(3), .readouts .cell:nth-child(3) { border-left: 0; }
+  .incident .cols { grid-template-columns: 1fr; }
+  .card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<script src="assets/plotly.min.js"></script></head>
+<body><aside class="side">
+<details class="menu" open><summary>Site Health Monitor</summary>
+<a class="btn wide" href="tour-1.html">Start the guided tour</a>
+<div class="side-h">Site</div><div class="sites"><a class='site-link' href='customer-note-a.html'>Site A (Dairy)</a><a class='site-link' href='customer-note-b.html'>Site B (Brewery)</a><a class='site-link on' href='customer-note-c.html'>Site C (Juice and nectar)</a><a class='site-link' href='customer-note-d.html'>Site D (Soft drinks)</a></div>
+<div class="side-h">Test a fault</div><a class="btn wide" href="fault-test.html">Pick a site and a fault</a>
+<div class="side-h">Downloads</div><div class="dl"><a href="files/exec-summary.pdf" download>Exec summary PDF</a><a href='files/renewal-pack-site-a.pdf' download>Renewal pack, Site A</a><a href='files/renewal-pack-site-b.pdf' download>Renewal pack, Site B</a><a href='files/renewal-pack-site-c.pdf' download>Renewal pack, Site C</a><a href='files/renewal-pack-site-d.pdf' download>Renewal pack, Site D</a></div>
+<div class="side-h">Cost assumptions</div><p class="small">Line time $12.00 a minute, water and effluent $3.50 per m³, caustic and heat $1.10 a minute.</p>
+<p class="small">All plant data here is simulated from washout physics. No Laminar data, customers or internals are used. Built by Jash Shah.</p>
+<p class="small">This is a static copy. The live app recomputes everything when you change costs or inject a fault: <a href="https://github.com/jashshah127/site-health-monitor">source and run steps on GitHub</a>.</p>
+</details></aside>
+<div class="main"><nav class="top" aria-label="Pages"><a href='index.html'>Plant view</a><a href='exec-summary.html'>Exec summary</a><a href='fleet.html'>Fleet</a><a href='site-c.html'>Site</a><a href='handover-c.html'>Handover</a><a href='data-intake.html'>Data intake</a><a href='upgrade-gate.html'>Upgrade gate</a><a href='migration.html'>Migration</a><a href='customer-note-c.html' aria-current=page>Customer note</a><a href='how-it-works.html'>How it works</a></nav><main class="block"><div class='strip'><div class='cell' style='--tone:transparent'><div class='label'>Cleaning safety</div><div class='value'>No early calls</div><div class='sub'>last 4 weeks, all sites</div></div><div class='cell abn' style='--tone:#B7791F'><div class='label'>Business case delivered</div><div class='value'>77%</div><div class='sub'>last 4 weeks, simulated</div></div><div class='cell abn' style='--tone:#B7791F'><div class='label'>Savings at stake</div><div class='value'>&#36;3,387 a week</div><div class='sub'>3 of 4 sites need action</div></div><div class='cell abn' style='--tone:#C2412D'><div class='label'>Next renewal at risk</div><div class='value'>Site B, 47 days</div><div class='sub'>renews Feb 5</div></div></div><h2 class='page'>Customer note</h2><p class='lede'>The weekly note to Site C&#x27;s plant team. The template states the diagnosis, the evidence, the recommendation, what the plant needs to do, the value and what we&#x27;ll still confirm.</p><div class='row' style='grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:2rem'><div class='col'><p><strong>To:</strong> Site C plant team &nbsp;&nbsp; <strong>Subject:</strong> CIP savings, week ending Dec 20</p><div class='note'><p>Hi team,</p><p>Since Mango nectar launched on Oct 5, our inline sensor has read it differently from your other products, and the old rule called 6 of 6 of its cleaning steps finished too early. We moved Mango nectar to your timer recipe on Oct 7, and every clean since has stayed on the safe side.</p><p>Our updated model, v2.1, was trained on your Mango nectar runs. Over the last 6 weeks of your data it made 0 early calls and would have saved &#36;1,556 a week more. We&#x27;d like to start it on one line, with automatic rollback.</p><p>v2.1 has only a few weeks of Mango nectar history, so for the first two weeks on that line we&#x27;ll ask for a validation swab after each Mango nectar clean before going further.</p><p>Laminar Technical Customer Success</p></div><div class='caption'>Template note. All 7 numbers match the computed facts. Set ANTHROPIC_API_KEY to let Claude rewrite it; the same checks apply.</div><div class='checks'>✓ Every number matches the computed facts (7 numbers)<br>✓ Nothing from the template was dropped<br>✓ No absolute claims such as guarantee, always or never</div></div><div class='col'><p><strong>The only numbers the note may use</strong></p><div class='scroll'><table class='t'><colgroup><col style='width:55%'><col style='width:45%'></colgroup><thead><tr><th class=''>Fact</th><th class=''>Value</th></tr></thead><tbody><tr class=''><td class=''>Site</td><td class=''>Site C (Juice and nectar, Querétaro, Mexico)</td></tr><tr class=''><td class=''>Week ending</td><td class=''>Dec 20</td></tr><tr class=''><td class=''>CIP savings last week</td><td class=''>&#36;1,264</td></tr><tr class=''><td class=''>Share of business case</td><td class=''>61%</td></tr><tr class=''><td class=''>Weeks in the upgrade replay</td><td class=''>6</td></tr><tr class=''><td class=''>New product</td><td class=''>Mango nectar</td></tr><tr class=''><td class=''>Launch date</td><td class=''>Oct 5</td></tr><tr class=''><td class=''>Early calls before the fix</td><td class=''>6</td></tr><tr class=''><td class=''>Steps on the old rule</td><td class=''>6</td></tr><tr class=''><td class=''>Moved to the timer recipe</td><td class=''>Oct 7</td></tr><tr class=''><td class=''>Early calls by v2.1 in the replay</td><td class=''>0</td></tr><tr class=''><td class=''>Extra savings with v2.1, per week</td><td class=''>&#36;1,556</td></tr></tbody></table></div><div class='caption'>Computed by the pipeline. Code rejects any draft that adds a number, drops one or makes an absolute claim.</div></div></div></main></div></body></html>
